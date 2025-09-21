@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="user.css">
+</head>
+<body>
+    <h1>User Section</h1>
+    <div id="userSection">
+    </div>
+    <script>
+
+ const user = document.querySelector("#userSection");
+     const fetchUser = ()=> {
+      fetch("https://dummyjson.com/users")
+      .then(Response => Response.json())
+      .then(data => {
+       users = data.users
+        
+       users.forEach(n => {
+       const userPr = document.createElement("div");
+         userPr.className = ("userDetails");
+
+         userPr.innerHTML= 
+         `<img src=${n.image}/>
+         <p class="mail">${n.email}</p>
+         <div class="name"><p>${n.firstName}</p>
+         <p>${n.lastName}</p></div>
+         <span>${n.phone}</span>
+          <p class="uni">${n.university}</P>`
+       
+         user.appendChild(userPr);
+       })
+
+
+      })
+      .catch(err => console.error(err))
+      
+     }
+
+     fetchUser();
+
+
+
+
+    </script>
+</body>
+</html>
